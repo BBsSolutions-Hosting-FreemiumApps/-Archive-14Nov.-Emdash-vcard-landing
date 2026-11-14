@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vcard-landing-emdash",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-02-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "vcard-emdash-content",
+      "database_id": "1e8e7b35-8c8b-4a8f-8b8b-1e8e7b358c8b"
+    },
+    {
+      "binding": "ORDERS_DB",
+      "database_name": "vcard_orders",
+      "database_id": "8e2464e3-1c5f-426e-b06b-9f5db0f02f4e"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "vcard-emdash-media"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "EMDASH_ROOMS",
+        "class_name": "EmDashRoom"
+      }
+    ]
+  },
+  "exports": {
+    "EmDashRoom": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  },
+  "triggers": {
+    "crons": ["* * * * *"]
+  },
+  "vars": {
+    "EMDASH_SITE_URL": "https://vcard-landing-emdash.be996a0bc83f80e665b5c8ad56101732.workers.dev",
+    "EMDASH_ENABLE_SIGNUP": "false"
+  }
+}
