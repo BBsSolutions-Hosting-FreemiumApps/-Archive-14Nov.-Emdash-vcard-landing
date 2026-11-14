@@ -1,0 +1,17 @@
+name = "vcard-landing"
+main = "./dist/server/entry.mjs"
+compatibility_date = "2024-01-01"
+
+# Cloudflare Pages configuration
+pages_build_output_dir = "./dist"
+
+# D1 Database binding
+[[d1_databases]]
+  binding = "DB"
+  database_name = "vcard_orders"
+  database_id = "8e2464e3-1c5f-426e-b06b-9f5db0f02f4e"
+
+# Environment variables
+[vars]
+  ENVIRONMENT = "production"
+  SITE_URL = "https://vcard.yourdomain.nl"
