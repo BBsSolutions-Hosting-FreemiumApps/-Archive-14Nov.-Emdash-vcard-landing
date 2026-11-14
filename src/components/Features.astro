@@ -1,0 +1,53 @@
+---
+interface Props {
+  entry: any;
+}
+
+const { entry } = Astro.props;
+const data = entry?.data || {};
+const content = data.content || [];
+const features = content.find((c: any) => c.type === "features") || {};
+
+const items = features.items || [
+  { icon: "globe", title: "Eigen domein", description: "Gebruik je eigen domeinnaam" },
+  { icon: "paintbrush", title: "6 thema's", description: "Kies uit verschillende stijlen" },
+  { icon: "edit", title: "Zelf aanpassen", description: "Wijzig wanneer je wilt" },
+  { icon: "mobile", title: "Mobielvriendelijk", description: "Perfect op alle apparaten" },
+  { icon: "zap", title: "Snelle levering", description: "Binnen 24 uur live" },
+  { icon: "shield", title: "Veilig & betrouwbaar", description: "Met beveiliging en backups" },
+];
+
+const iconMap: Record<string, string> = {
+  globe: "🌐",
+  paintbrush: "🎨",
+  edit: "✏️",
+  mobile: "📱",
+  zap: "⚡",
+  shield: "🛡️",
+};
+---
+
+<section class="features" id="kenmerken">
+  <div class="features__container container">
+    <div class="features__header text-center">
+      <h2 class="features__title section-title">
+        {features.title || "Waarom kiezen voor onze vCard?"}
+      </h2>
+      <p class="features__description lead">
+        {features.description || "Onze vCard biedt alles wat je nodig hebt voor een professionele online aanwezigheid."}
+      </p>
+    </div>
+    
+    <div class="features__grid">
+      {items.map((item: any, index: number) => (
+        <article key={index} class="features__item card">
+          <div class="features__icon">
+            {iconMap[item.icon] || "💡"}
+          </div>
+          <h3 class="features__item-title">{item.title}</h3>
+          <p class="features__item-description">{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

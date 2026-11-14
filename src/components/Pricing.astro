@@ -1,144 +1,78 @@
 ---
-// Pricing - BBsSolutions
+import { getEmDashEntries } from "emdash";
+
+interface Props {
+  entry?: any;
+}
+
+const { entry } = Astro.props;
+
+// Fetch pricing from EmDash
+const pricing = await getEmDashEntries("pricing", {
+  limit: 3,
+});
+
+const pricingEntry = entry?.data || {};
+const pricingSection = pricingEntry.content?.find((c: any) => c.type === "pricing") || {};
 ---
 
-<section class="pricing" id="pricing">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Prijzen</span>
-      <h2 class="section-title">Eenvoudige & transparante prijsstelling</h2>
-      <p class="section-subtitle">Geen verrassingen, geen verborgen kosten</p>
+<section class="pricing" id="prijs">
+  <div class="pricing__container container">
+    <div class="pricing__header text-center">
+      <h2 class="pricing__title section-title">
+        {pricingSection.title || "Transparante prijsstelling"}
+      </h2>
+      <p class="pricing__description lead">
+        {pricingSection.description || "Geen verrassingen, geen extra kosten. Betaal alleen voor wat je nodig hebt."}
+      </p>
     </div>
-    <div class="pricing-grid">
-      <div class="pricing-card">
-        <div class="pricing-header">
-          <div class="pricing-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-              <path d="M2 17l10 5 10-5"/>
-              <path d="M2 12l10 5 10-5"/>
-            </svg>
+    
+    <div class="pricing__grid">
+      {pricing.result.map((card: any, index: number) => (
+        <article 
+          key={card.data.id || index}
+          class:list={[
+            "pricing__card",
+            "card",
+            card.data.featured && "pricing__card--featured",
+          ]}
+        >
+          {card.data.featured && (
+            <div class="pricing__ribbon">Aanbevolen</div>
+          )}
+          
+          <div class="pricing__header">
+            <h3 class="pricing__name">{card.data.name}</h3>
+            <p class="pricing__description">{card.data.description}</p>
           </div>
-          <h3 class="pricing-title">Eenmalige opstartkosten</h3>
-        </div>
-        <div class="pricing-amount">
-          <span class="amount">€ 35,-</span>
-          <span class="period">eenmalig</span>
-        </div>
-        <ul class="pricing-features">
-          <li>Complete WordPress installatie</li>
-          <li>vCard template naar keuze</li>
-          <li>Domeinnaam (optioneel)</li>
-          <li>SSL certificaat</li>
-          <li>Instelling & configuratie</li>
-          <li>Eerste 5 links inbegrepen</li>
-        </ul>
-      </div>
-      <div class="pricing-card featured">
-        <div class="pricing-header">
-          <div class="pricing-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/>
-              <polyline points="12 6 12 12 16 14"/>
-            </svg>
+          
+          <div class="pricing__price">
+            <span class="pricing__amount">€{card.data.price}</span>
+            <span class="pricing__period">{card.data.period}</span>
           </div>
-          <h3 class="pricing-title">1e jaar hosting</h3>
-        </div>
-        <div class="pricing-amount">
-          <span class="amount">€ 3,50</span>
-          <span class="period">per maand</span>
-        </div>
-        <ul class="pricing-features">
-          <li>Snelle hosting</li>
-          <li>Automatische backups</li>
-          <li>Beveiliging & updates</li>
-          <li>Onbeperkte bandbreedte</li>
-          <li>24/7 monitoring</li>
-          <li>Ondersteuning via email</li>
-        </ul>
-        <div class="pricing-total">
-          <span>Totaal 1e jaar:</span>
-          <span class="total-amount">€ 79,-</span>
-        </div>
-      </div>
-      <div class="pricing-card">
-        <div class="pricing-header">
-          <div class="pricing-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-            </svg>
-          </div>
-          <h3 class="pricing-title">Na 1e jaar</h3>
-        </div>
-        <div class="pricing-amount">
-          <span class="amount">€ 2,25</span>
-          <span class="period">per maand</span>
-        </div>
-        <ul class="pricing-features">
-          <li>Voortzetting hosting</li>
-          <li>Alle functies behouden</li>
-          <li>Automatische updates</li>
-          <li>Beveiliging inbegrepen</li>
-          <li>Onbeperkte aanpassingen</li>
-          <li>Geen opzegkosten</li>
-        </ul>
-      </div>
+          
+          <ul class="pricing__features">
+            {card.data.features?.map((feature: string, i: number) => (
+              <li key={i} class="pricing__feature">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12.5 4.5L6 11L3.5 8.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                {feature}
+              </li>
+            ))}
+          </ul>
+          
+          <a href="#bestellen" class="pricing__action btn btn-block">
+            {card.data.featured ? "Kies dit pakket" : "Meer informatie"}
+          </a>
+        </article>
+      ))}
     </div>
-    <div class="pricing-notes">
-      <div class="note">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10"/>
-          <line x1="12" y1="16" x2="12" y2="12"/>
-          <line x1="12" y1="8" x2="12.01" y2="8"/>
-        </svg>
-        <span><strong>Zelf gratis aanpassingen doen</strong></span>
-      </div>
-      <div class="note">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-          <polyline points="14 2 14 8 20 8"/>
-          <line x1="16" y1="13" x2="8" y2="13"/>
-          <line x1="16" y1="17" x2="8" y2="17"/>
-        </svg>
-        <span>WordPress dashboard toegang</span>
-      </div>
-      <div class="note">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        </svg>
-        <span>30 dagen geld-terug garantie</span>
-      </div>
+    
+    <div class="pricing__note text-center">
+      <p class="pricing__note-text">
+        ⭐ <strong>Zelf gratis aanpassingen doen</strong> – geen extra kosten voor wijzigingen
+      </p>
     </div>
   </div>
 </section>
-
-<style>
-  .pricing { padding: var(--space-24) 0; }
-  .section-header { text-align: center; margin-bottom: var(--space-16); }
-  .section-tag { display: inline-block; padding: var(--space-2) var(--space-4); background: var(--gradient-secondary); border-radius: var(--radius-full); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); color: white; margin-bottom: var(--space-4); }
-  .section-title { font-size: var(--font-size-4xl); font-weight: var(--font-weight-bold); margin-bottom: var(--space-4); }
-  .section-subtitle { font-size: var(--font-size-lg); color: var(--color-text-secondary); max-width: 600px; margin: 0 auto; }
-  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-8); margin-bottom: var(--space-12); }
-  .pricing-card { background: var(--color-bg-card); border-radius: var(--radius-xl); padding: var(--space-6); border: 1px solid var(--border-color); transition: all var(--transition-normal); }
-  .pricing-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--color-text-muted); }
-  .pricing-card.featured { background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(0, 212, 170, 0.1) 100%); border-color: var(--color-primary); box-shadow: var(--shadow-md), var(--shadow-glow-primary); transform: scale(1.02); }
-  .pricing-card.featured:hover { transform: scale(1.05) translateY(-5px); box-shadow: var(--shadow-xl), var(--shadow-glow-primary); }
-  .pricing-header { display: flex; align-items: flex-start; gap: var(--space-4); margin-bottom: var(--space-6); }
-  .pricing-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: var(--gradient-primary); border-radius: var(--radius-lg); color: white; flex-shrink: 0; }
-  .pricing-card.featured .pricing-icon { background: var(--gradient-secondary); }
-  .pricing-title { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); color: var(--color-text-primary); }
-  .pricing-amount { margin-bottom: var(--space-6); }
-  .amount { font-size: var(--font-size-5xl); font-weight: var(--font-weight-extrabold); color: var(--color-primary); }
-  .pricing-card.featured .amount { color: var(--color-secondary); }
-  .period { font-size: var(--font-size-base); color: var(--color-text-secondary); margin-left: var(--space-2); }
-  .pricing-features { list-style: none; margin-bottom: var(--space-6); }
-  .pricing-features li { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; font-size: var(--font-size-sm); color: var(--color-text-secondary); }
-  .pricing-features li::before { content: ''; display: inline-block; width: 18px; height: 18px; background: var(--gradient-primary); border-radius: 50%; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/contain no-repeat; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/contain no-repeat; }
-  .pricing-total { display: flex; justify-content: space-between; align-items: center; padding-top: var(--space-4); border-top: 1px solid var(--border-color); font-size: var(--font-size-sm); color: var(--color-text-secondary); }
-  .total-amount { font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); color: var(--color-primary); }
-  .pricing-notes { display: flex; flex-direction: column; gap: var(--space-4); max-width: 800px; margin: 0 auto; }
-  .note { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); background: var(--color-bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-color); font-size: var(--font-size-base); color: var(--color-text-secondary); }
-  .note svg { color: var(--color-primary); flex-shrink: 0; }
-  @media (max-width: 768px) { .pricing-grid { grid-template-columns: 1fr; } .pricing-card.featured { transform: none; } .pricing-card.featured:hover { transform: translateY(-5px); } }
-  @media (max-width: 480px) { .pricing-amount { display: flex; flex-direction: column; gap: var(--space-1); } .amount { font-size: var(--font-size-4xl); } .period { margin-left: 0; } .pricing-total { flex-direction: column; gap: var(--space-2); text-align: center; } .note { flex-direction: column; text-align: center; } }
-</style>

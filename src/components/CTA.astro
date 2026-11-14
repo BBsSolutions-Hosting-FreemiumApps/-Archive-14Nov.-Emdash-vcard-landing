@@ -1,0 +1,29 @@
+---
+interface Props {
+  entry?: any;
+}
+
+const { entry } = Astro.props;
+const data = entry?.data || {};
+const content = data.content || [];
+const cta = content.find((c: any) => c.type === "cta") || {};
+---
+
+<section class="cta" id="cta">
+  <div class="cta__container container">
+    <div class="cta__content text-center">
+      <h2 class="cta__title display">
+        {cta.title || "Klaar om te beginnen?"}
+      </h2>
+      <p class="cta__description lead">
+        {cta.description || "Bestel nu je eigen vCard en ga vandaag nog live!"}
+      </p>
+      <a 
+        href={cta.ctaUrl || "#bestellen"}
+        class="cta__action btn btn-primary btn-lg"
+      >
+        {cta.ctaText || "Bestel nu"}
+      </a>
+    </div>
+  </div>
+</section>

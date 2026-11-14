@@ -1,18 +1,31 @@
 {
-  "name": "vcard-landing",
+  "name": "vcard-landing-emdash",
   "version": "1.0.0",
-  "description": "Landing page for vCard/Linktree WordPress service",
+  "description": "vCard / Linktree alternative landing page with EmDash CMS",
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
+    "dev": "wrangler dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "deploy": "astro build && wrangler deploy",
+    "sync": "wrangler d1 execute vcard-emdash-content --file=./database/schema.sql"
   },
   "dependencies": {
-    "astro": "^4.10.0"
+    "@astrojs/cloudflare": "^10.0.0",
+    "@astrojs/react": "^3.0.0",
+    "@emdash-cms/cloudflare": "latest",
+    "astro": "^4.10.0",
+    "emdash": "latest",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
-    "@astrojs/cloudflare": "^10.0.0"
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "typescript": "^5.0.0",
+    "wrangler": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
   }
 }

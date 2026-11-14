@@ -1,0 +1,56 @@
+---
+interface Props {
+  entry?: any;
+}
+
+const { entry } = Astro.props;
+const data = entry?.data || {};
+const content = data.content || [];
+const testimonials = content.find((c: any) => c.type === "testimonials") || {};
+
+const items = testimonials.items || [
+  {
+    quote: "Binnen een dag had ik mijn eigen vCard met mijn domein. Perfecte service!",
+    author: "Jan de Vries",
+    role: "Freelance Ontwerper",
+  },
+  {
+    quote: "De link-in-bio pagina heeft mijn online zichtbaarheid enorm vergroot. Aanrader!",
+    author: "Marie Jensen",
+    role: "Influencer",
+  },
+  {
+    quote: "Professionele uitstraling en gemakkelijk zelf aan te passen. Top!",
+    author: "Pieter van der Meer",
+    role: "Ondernemer",
+  },
+];
+---
+
+<section class="testimonials" id="ervaringen">
+  <div class="testimonials__container container">
+    <div class="testimonials__header text-center">
+      <h2 class="testimonials__title section-title">
+        {testimonials.title || "Wat onze klanten zeggen"}
+      </h2>
+    </div>
+    
+    <div class="testimonials__grid">
+      {items.map((item: any, index: number) => (
+        <article key={index} class="testimonials__item card">
+          <div class="testimonials__quote">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 8h-2c-1 0-2 1-2 2v4c0 1 1 2 2 2h2M14 8h-2c-1 0-2 1-2 2v4c0 1 1 2 2 2h2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="testimonials__text">{item.quote}</p>
+          </div>
+          
+          <div class="testimonials__author">
+            <h4 class="testimonials__name">{item.author}</h4>
+            <p class="testimonials__role">{item.role}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

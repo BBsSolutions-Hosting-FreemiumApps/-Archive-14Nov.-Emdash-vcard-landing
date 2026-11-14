@@ -1,234 +1,359 @@
 ---
-// Order Form - BBsSolutions
+interface Props {
+  entry?: any;
+}
+
+const { entry } = Astro.props;
 ---
 
-<section class="order-form" id="order">
-  <div class="container">
-    <div class="form-container">
-      <div class="form-header">
-        <span class="section-tag">Bestellen</span>
-        <h2 class="section-title">Start vandaag met je vCard</h2>
-        <p class="section-subtitle">Vul het formulier in en wij regelen de rest. Binnen 24 uur heb je je eigen vCard!</p>
-      </div>
-      <form id="orderForm" class="form" method="POST" action="/api/submit" novalidate>
-        <div class="form-section">
-          <h3 class="form-section-title">Persoonlijke gegevens</h3>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="firstName" class="form-label">Voornaam *</label>
-              <input type="text" id="firstName" name="firstName" class="form-input" placeholder="John" required minlength="2"/>
-              <span class="form-error" id="firstNameError"></span>
+<section class="order-form" id="bestellen">
+  <div class="order-form__container container">
+    <div class="order-form__header text-center">
+      <h2 class="order-form__title section-title">Bestel je vCard</h2>
+      <p class="order-form__description lead">
+        Vul het formulier in en wij regelen de rest. Binnen 24 uur is je vCard live!
+      </p>
+    </div>
+    
+    <div class="order-form__wrapper">
+      <form 
+        id="orderForm"
+        class="order-form__form"
+        method="POST"
+        action="/api/submit"
+        novalidate
+      >
+        <!-- Personal Information -->
+        <fieldset class="order-form__section">
+          <legend class="order-form__section-title">Persoonlijke gegevens</legend>
+          
+          <div class="order-form__grid">
+            <div class="order-form__group">
+              <label for="firstName" class="order-form__label">Voornaam *</label>
+              <input 
+                type="text" 
+                id="firstName" 
+                name="firstName" 
+                class="order-form__input" 
+                placeholder="Jouw voornaam" 
+                required
+                aria-required="true"
+              />
+              <span class="order-form__error" id="firstNameError"></span>
             </div>
-            <div class="form-group">
-              <label for="lastName" class="form-label">Achternaam *</label>
-              <input type="text" id="lastName" name="lastName" class="form-input" placeholder="Doe" required minlength="2"/>
-              <span class="form-error" id="lastNameError"></span>
+            
+            <div class="order-form__group">
+              <label for="lastName" class="order-form__label">Achternaam *</label>
+              <input 
+                type="text" 
+                id="lastName" 
+                name="lastName" 
+                class="order-form__input" 
+                placeholder="Jouw achternaam" 
+                required
+                aria-required="true"
+              />
+              <span class="order-form__error" id="lastNameError"></span>
             </div>
           </div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="email" class="form-label">E-mailadres *</label>
-              <input type="email" id="email" name="email" class="form-input" placeholder="john@example.com" required/>
-              <span class="form-error" id="emailError"></span>
-            </div>
-            <div class="form-group">
-              <label for="phone" class="form-label">Telefoonnummer</label>
-              <input type="tel" id="phone" name="phone" class="form-input" placeholder="+31 6 12345678"/>
-            </div>
+          
+          <div class="order-form__group">
+            <label for="email" class="order-form__label">E-mailadres *</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              class="order-form__input" 
+              placeholder="jouw@email.nl" 
+              required
+              aria-required="true"
+            />
+            <span class="order-form__error" id="emailError"></span>
           </div>
-        </div>
-        <div class="form-section">
-          <h3 class="form-section-title">Bestelgegevens</h3>
-          <div class="form-group">
-            <label for="packageType" class="form-label">Pakket *</label>
-            <select id="packageType" name="packageType" class="form-input form-select" required>
+          
+          <div class="order-form__group">
+            <label for="phone" class="order-form__label">Telefoonnummer</label>
+            <input 
+              type="tel" 
+              id="phone" 
+              name="phone" 
+              class="order-form__input" 
+              placeholder="+31 6 12345678"
+            />
+          </div>
+          
+          <div class="order-form__group">
+            <label for="company" class="order-form__label">Bedrijfsnaam (optioneel)</label>
+            <input 
+              type="text" 
+              id="company" 
+              name="company" 
+              class="order-form__input" 
+              placeholder="Jouw bedrijfsnaam"
+            />
+          </div>
+        </fieldset>
+        
+        <!-- Order Details -->
+        <fieldset class="order-form__section">
+          <legend class="order-form__section-title">Bestelling details</legend>
+          
+          <div class="order-form__group">
+            <label for="packageType" class="order-form__label">Pakket *</label>
+            <select 
+              id="packageType" 
+              name="packageType" 
+              class="order-form__input order-form__select" 
+              required
+              aria-required="true"
+            >
               <option value="" disabled selected>Selecteer een pakket</option>
-              <option value="standard">Standaard (€35 opstart + €3,50/maand)</option>
+              <option value="basic">Basis vCard (€35 opstart + €3,50/maand)</option>
+              <option value="pro">Pro vCard (€35 opstart + €3,50/maand)</option>
+              <option value="business">Business vCard (€35 opstart + €3,50/maand)</option>
             </select>
-            <span class="form-error" id="packageTypeError"></span>
+            <span class="order-form__error" id="packageTypeError"></span>
           </div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="domainName" class="form-label">Gewenste subdomein</label>
-              <div class="input-group">
-                <input type="text" id="domainName" name="domainName" class="form-input" placeholder="jouwnaam"/>
-                <span class="input-suffix">.bbssolutions.nl</span>
-              </div>
-              <p class="form-hint">Laat leeg voor eigen domein</p>
-            </div>
-            <div class="form-group">
-              <label for="customDomain" class="form-label">Eigen domein</label>
-              <input type="text" id="customDomain" name="customDomain" class="form-input" placeholder="mijnsite.nl"/>
-            </div>
+          
+          <div class="order-form__group">
+            <label for="domainName" class="order-form__label">Domeinnaam</label>
+            <input 
+              type="text" 
+              id="domainName" 
+              name="domainName" 
+              class="order-form__input" 
+              placeholder="jouwdomein.nl"
+            />
           </div>
-          <div class="form-group">
-            <label for="colorScheme" class="form-label">Kleurenschema</label>
-            <select id="colorScheme" name="colorScheme" class="form-input form-select">
-              <option value="dark" selected>Donker</option>
-              <option value="light">Licht</option>
-              <option value="colorful">Kleurrijk</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Extra opties</label>
-            <div class="checkbox-group">
-              <label class="checkbox">
-                <input type="checkbox" name="includeAnalytics" value="true"/>
-                <span class="checkbox-custom"></span>
-                <span class="checkbox-label">Google Analytics</span>
+          
+          <div class="order-form__group">
+            <label class="order-form__label">Domein instellingen</label>
+            <div class="order-form__radio-group">
+              <label class="order-form__radio">
+                <input 
+                  type="radio" 
+                  name="useExistingDomain" 
+                  value="true" 
+                  class="order-form__radio-input"
+                />
+                <span class="order-form__radio-label">Ik heb al een domein</span>
               </label>
-              <label class="checkbox">
-                <input type="checkbox" name="customIcons" value="true"/>
-                <span class="checkbox-custom"></span>
-                <span class="checkbox-label">Aangepaste iconen</span>
+              <label class="order-form__radio">
+                <input 
+                  type="radio" 
+                  name="useExistingDomain" 
+                  value="false" 
+                  class="order-form__radio-input"
+                  checked
+                />
+                <span class="order-form__radio-label">Ik wil een nieuw domein registreren</span>
               </label>
             </div>
           </div>
-        </div>
-        <div class="form-section">
-          <h3 class="form-section-title">Bericht</h3>
-          <div class="form-group">
-            <label for="message" class="form-label">Extra opmerkingen</label>
-            <textarea id="message" name="message" class="form-input form-textarea" placeholder="Heb je speciale wensen?" rows="4"></textarea>
+          
+          <div class="order-form__group">
+            <label for="domainProvider" class="order-form__label">Huidige domeinprovider (als je al een domein hebt)</label>
+            <input 
+              type="text" 
+              id="domainProvider" 
+              name="domainProvider" 
+              class="order-form__input" 
+              placeholder="Bijv. Cloudflare, TransIP, etc."
+            />
           </div>
-        </div>
-        <div class="form-group form-check">
-          <label class="checkbox">
-            <input type="checkbox" name="acceptTerms" id="acceptTerms" required/>
-            <span class="checkbox-custom"></span>
-            <span class="checkbox-label">Ik ga akkoord met de <a href="#" class="link">voorwaarden</a> *</span>
-          </label>
-          <span class="form-error" id="acceptTermsError"></span>
-        </div>
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary btn-lg btn-submit" id="submitBtn">
-            <span>Bestelling verzenden</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="5" y1="12" x2="19" y2="12"/>
-              <polyline points="12 5 19 12 12 19"/>
-            </svg>
+        </fieldset>
+        
+        <!-- Message -->
+        <fieldset class="order-form__section">
+          <legend class="order-form__section-title">Bericht (optioneel)</legend>
+          <div class="order-form__group">
+            <label for="message" class="order-form__label">Extra opmerkingen of wensen</label>
+            <textarea 
+              id="message" 
+              name="message" 
+              class="order-form__input order-form__textarea" 
+              placeholder="Heb je speciale wensen of vragen? Laat het ons weten..."
+              rows="4"
+            ></textarea>
+          </div>
+        </fieldset>
+        
+        <!-- Terms -->
+        <fieldset class="order-form__section">
+          <legend class="order-form__section-title">Voorwaarden</legend>
+          <div class="order-form__group order-form__checkbox-group">
+            <label class="order-form__checkbox">
+              <input 
+                type="checkbox" 
+                id="acceptTerms" 
+                name="acceptTerms" 
+                class="order-form__checkbox-input"
+                required
+                aria-required="true"
+              />
+              <span class="order-form__checkbox-label">
+                Ik ga akkoord met de <a href="/voorwaarden" target="_blank">algemene voorwaarden</a> *
+              </span>
+            </label>
+            <span class="order-form__error" id="acceptTermsError"></span>
+          </div>
+          
+          <div class="order-form__group order-form__checkbox-group">
+            <label class="order-form__checkbox">
+              <input 
+                type="checkbox" 
+                id="acceptPrivacy" 
+                name="acceptPrivacy" 
+                class="order-form__checkbox-input"
+              />
+              <span class="order-form__checkbox-label">
+                Ik ga akkoord met het <a href="/privacy" target="_blank">privacybeleid</a>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+        
+        <!-- Submit -->
+        <div class="order-form__actions">
+          <button type="submit" class="order-form__submit btn btn-primary btn-lg">
+            <span class="order-form__submit-text">Bestelling verzenden</span>
+            <span class="order-form__submit-loading" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="10" cy="10" r="8" stroke-opacity="0.25"/>
+                <path d="M10 2a8 8 0 0 1 8 8" stroke-dasharray="25" stroke-dashoffset="75">
+                  <animateTransform attributeName="transform" type="rotate" from="0 10 10" to="360 10 10" dur="1s" repeatCount="indefinite"/>
+                </path>
+              </svg>
+            </span>
           </button>
-          <p class="form-disclaimer">Door te verzenden ga je akkoord met onze voorwaarden. We verwerken je gegevens veilig.</p>
+        </div>
+        
+        <!-- Success Message -->
+        <div id="successMessage" class="order-form__success" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3">
+            <path d="M24 4C12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20S35.05 4 24 4z" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 16L20 32L12 24" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Bedankt voor je bestelling!</h3>
+          <p>We hebben je bestelling ontvangen en zullen deze zo snel mogelijk verwerken. Je ontvangt binnen 24 uur een bevestiging per e-mail.</p>
         </div>
       </form>
-      <div id="successMessage" class="success-message" style="display: none;">
-        <div class="success-icon">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-            <polyline points="22 4 12 14.01 9 11.01"/>
-          </svg>
-        </div>
-        <h3>Bedankt voor je bestelling!</h3>
-        <p>We hebben je aanvraag ontvangen en zullen deze binnen 24 uur verwerken.</p>
-        <a href="/" class="btn btn-secondary">Terug naar home</a>
-      </div>
     </div>
   </div>
 </section>
 
-<style>
-  .order-form { padding: var(--space-24) 0; background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%); }
-  .form-container { max-width: 700px; margin: 0 auto; }
-  .form-header { text-align: center; margin-bottom: var(--space-12); }
-  .form-header .section-tag { background: var(--gradient-primary); }
-  .form-header .section-title { font-size: var(--font-size-4xl); margin-bottom: var(--space-4); }
-  .form-header .section-subtitle { font-size: var(--font-size-lg); color: var(--color-text-secondary); }
-  .form { background: var(--color-bg-card); border-radius: var(--radius-xl); padding: var(--space-8); border: 1px solid var(--border-color); }
-  .form-section { margin-bottom: var(--space-8); padding-bottom: var(--space-8); border-bottom: 1px solid var(--border-color); }
-  .form-section:last-of-type { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-  .form-section-title { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); margin-bottom: var(--space-6); color: var(--color-text-primary); }
-  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
-  .form-group { margin-bottom: var(--space-6); }
-  .form-label { display: block; font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); color: var(--color-text-secondary); margin-bottom: var(--space-2); }
-  .form-input { width: 100%; padding: var(--space-3) var(--space-4); background: var(--color-bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); color: var(--color-text-primary); font-size: var(--font-size-base); transition: all var(--transition-fast); }
-  .form-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1); }
-  .form-input::placeholder { color: var(--color-text-muted); }
-  .form-error { display: block; font-size: var(--font-size-xs); color: var(--color-accent-red); margin-top: var(--space-2); min-height: 18px; }
-  .form-hint { font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: var(--space-2); }
-  .input-group { position: relative; }
-  .input-suffix { position: absolute; right: var(--space-4); top: 50%; transform: translateY(-50%); color: var(--color-text-muted); font-size: var(--font-size-sm); }
-  .form-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right var(--space-3) center; padding-right: var(--space-10); }
-  .form-textarea { resize: vertical; min-height: 100px; }
-  .checkbox-group { display: flex; flex-direction: column; gap: var(--space-3); }
-  .checkbox { display: flex; align-items: center; gap: var(--space-3); cursor: pointer; font-size: var(--font-size-base); color: var(--color-text-secondary); }
-  .checkbox input { position: absolute; opacity: 0; }
-  .checkbox-custom { position: relative; width: 20px; height: 20px; border: 2px solid var(--border-color-strong); border-radius: var(--radius-sm); background: var(--color-bg-secondary); transition: all var(--transition-fast); }
-  .checkbox input:checked + .checkbox-custom { background: var(--gradient-primary); border-color: var(--color-primary); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; background-size: 12px; }
-  .link { color: var(--color-primary); text-decoration: none; }
-  .link:hover { text-decoration: underline; }
-  .form-check { margin-top: var(--space-4); }
-  .form-actions { margin-top: var(--space-8); text-align: center; }
-  .btn-submit { width: 100%; max-width: 400px; margin: 0 auto; }
-  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-  .form-disclaimer { font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: var(--space-4); max-width: 400px; margin-left: auto; margin-right: auto; }
-  .success-message { background: var(--color-bg-card); border-radius: var(--radius-xl); padding: var(--space-12); text-align: center; border: 1px solid var(--color-accent-green); }
-  .success-icon { width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; background: rgba(16, 185, 129, 0.2); border-radius: 50%; margin: 0 auto var(--space-6); color: var(--color-accent-green); }
-  .success-icon svg { width: 32px; height: 32px; }
-  .success-message h3 { font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); margin-bottom: var(--space-4); }
-  .success-message p { color: var(--color-text-secondary); margin-bottom: var(--space-4); }
-  @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } .form { padding: var(--space-6); } }
-  @media (max-width: 480px) { .form-header .section-title { font-size: var(--font-size-3xl); } }
-</style>
-
 <script>
+  // Form validation
   const form = document.getElementById('orderForm');
   const successMessage = document.getElementById('successMessage');
-  const submitBtn = document.getElementById('submitBtn');
-  const validators = {
-    firstName: v => !v.trim() ? 'Voornaam is verplicht' : v.trim().length < 2 ? 'Minimaal 2 karakters' : '',
-    lastName: v => !v.trim() ? 'Achternaam is verplicht' : v.trim().length < 2 ? 'Minimaal 2 karakters' : '',
-    email: v => !v.trim() ? 'E-mail is verplicht' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? 'Ongeldig e-mailadres' : '',
-    packageType: v => !v ? 'Selecteer een pakket' : '',
-    acceptTerms: c => !c ? 'Akkoord gaan met voorwaarden is verplicht' : ''
-  };
-  document.querySelectorAll('input, select, textarea').forEach(input => {
-    input.addEventListener('blur', () => validateField(input));
-    input.addEventListener('input', () => { if (input.hasAttribute('required') || input.name === 'acceptTerms') validateField(input); });
-  });
-  function validateField(field) {
-    const fieldName = field.name;
-    const errorEl = document.getElementById(`${fieldName}Error`);
-    if (!fieldName || !errorEl) return true;
-    let value = field.type === 'checkbox' ? field.checked : field.value;
-    if (validators[fieldName]) {
-      const error = validators[fieldName](value);
-      if (errorEl) errorEl.textContent = error;
-      return !error;
-    }
-    return true;
-  }
-  function validateForm() {
-    let isValid = true;
-    document.querySelectorAll('input, select, textarea').forEach(input => {
-      if (!validateField(input)) isValid = false;
-    });
-    return isValid;
-  }
-  form.addEventListener('submit', async e => {
+  const submitBtn = form?.querySelector('.order-form__submit');
+  const submitText = form?.querySelector('.order-form__submit-text');
+  const submitLoading = form?.querySelector('.order-form__submit-loading');
+  
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!validateForm()) {
-      const firstError = form.querySelector('.form-error:not(:empty)');
-      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
+    
+    // Clear previous errors
+    const errorElements = form.querySelectorAll('.order-form__error');
+    errorElements.forEach(el => el.textContent = '');
+    
+    // Validate required fields
+    let isValid = true;
+    
+    const firstName = form.querySelector('#firstName') as HTMLInputElement;
+    if (!firstName.value.trim()) {
+      document.getElementById('firstNameError')!.textContent = 'Vul je voornaam in';
+      isValid = false;
     }
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = '<span>Verzenden...</span>';
+    
+    const lastName = form.querySelector('#lastName') as HTMLInputElement;
+    if (!lastName.value.trim()) {
+      document.getElementById('lastNameError')!.textContent = 'Vul je achternaam in';
+      isValid = false;
+    }
+    
+    const email = form.querySelector('#email') as HTMLInputElement;
+    if (!email.value.trim()) {
+      document.getElementById('emailError')!.textContent = 'Vul je e-mailadres in';
+      isValid = false;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+      document.getElementById('emailError')!.textContent = 'Vul een geldig e-mailadres in';
+      isValid = false;
+    }
+    
+    const packageType = form.querySelector('#packageType') as HTMLSelectElement;
+    if (!packageType.value) {
+      document.getElementById('packageTypeError')!.textContent = 'Selecteer een pakket';
+      isValid = false;
+    }
+    
+    const acceptTerms = form.querySelector('#acceptTerms') as HTMLInputElement;
+    if (!acceptTerms.checked) {
+      document.getElementById('acceptTermsError')!.textContent = 'Je moet akkoord gaan met de voorwaarden';
+      isValid = false;
+    }
+    
+    if (!isValid) return;
+    
+    // Show loading state
+    submitBtn?.setAttribute('disabled', 'true');
+    submitText?.classList.add('hidden');
+    submitLoading?.classList.remove('hidden');
+    
     try {
       const formData = new FormData(form);
-      const response = await fetch(form.action, { method: 'POST', body: formData });
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: formData,
+      });
+      
       const result = await response.json();
-      if (response.ok) {
-        form.style.display = 'none';
-        successMessage.style.display = 'block';
+      
+      if (result.success) {
+        // Show success message
+        form?.classList.add('hidden');
+        successMessage?.setAttribute('aria-hidden', 'false');
+        successMessage?.classList.remove('hidden');
+        
+        // Scroll to success message
+        successMessage?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
-        alert(result.error || 'Er is iets misgegaan');
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = '<span>Bestelling verzenden</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+        // Show error
+        alert('Er is iets misgegaan. Probeer het later nog eens.');
+        submitBtn?.removeAttribute('disabled');
+        submitText?.classList.remove('hidden');
+        submitLoading?.classList.add('hidden');
       }
     } catch (error) {
-      alert('Netwerkfout. Probeer het later nog eens.');
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = '<span>Bestelling verzenden</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+      alert('Er is een fout opgetreden. Probeer het later nog eens.');
+      submitBtn?.removeAttribute('disabled');
+      submitText?.classList.remove('hidden');
+      submitLoading?.classList.add('hidden');
     }
   });
 </script>
+
+<style>
+  .hidden {
+    display: none !important;
+  }
+  
+  .order-form__success {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+    background: var(--color-success-bg);
+    border-radius: var(--radius-lg);
+    color: var(--color-success);
+  }
+  
+  .order-form__success h3 {
+    margin-bottom: 0.5rem;
+    color: var(--color-success);
+  }
+  
+  .order-form__success svg {
+    margin-bottom: 1rem;
+    color: var(--color-success);
+  }
+</style>

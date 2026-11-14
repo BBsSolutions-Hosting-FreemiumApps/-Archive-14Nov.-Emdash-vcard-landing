@@ -1,0 +1,99 @@
+---
+import { getSiteSettings } from "emdash";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title?: string;
+  pageTitle?: string;
+  description?: string;
+  image?: string;
+  canonical?: string;
+  robots?: string;
+  content?: {
+    collection: string;
+    id: string;
+    slug: string;
+  };
+}
+
+const { title, pageTitle, description, image, canonical, robots, content } = Astro.props;
+
+const settings = await getSiteSettings();
+const siteTitle = settings?.data.title || "vCard & Link-in-Bio Pagina";
+const siteDescription = settings?.data.description || "Jouw eigen digitale visitekaartje";
+const siteUrl = Astro.url.origin;
+
+const displayTitle = pageTitle || title || siteTitle;
+const displayDescription = description || siteDescription;
+const displayImage = image || `${siteUrl}/og-image.png`;
+const displayCanonical = canonical || `${siteUrl}${Astro.url.pathname}`;
+
+const ogImage = displayImage.startsWith("http") ? displayImage : `${siteUrl}${displayImage}`;
+---
+
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={displayDescription} />
+    <meta name="theme-color" content="#ff6b35" />
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={displayTitle} />
+    <meta property="og:description" content={displayDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={displayCanonical} />
+    <meta property="og:site_name" content={siteTitle} />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={displayTitle} />
+    <meta name="twitter:description" content={displayDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    
+    <!-- Canonical -->
+    <link rel="canonical" href={displayCanonical} />
+    
+    <!-- Robots -->
+    {robots && <meta name="robots" content={robots} />}
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/styles/global.css" />
+    <link rel="stylesheet" href="/styles/variables.css" />
+    
+    <title>{displayTitle}</title>
+    
+    <!-- EmDash admin bar -->
+    {Astro.locals.user && (
+      <link rel="stylesheet" href="/_emdash/admin/bar.css" />
+    )}
+  </head>
+  
+  <body class="font-body">
+    <a class="skip-link" href="#main">Naar hoofdinhoud</a>
+    
+    <Header settings={settings} />
+    
+    <main id="main" class="main">
+      <slot />
+    </main>
+    
+    <Footer settings={settings} />
+    
+    <!-- EmDash admin bar -->
+    {Astro.locals.user && (
+      <script src="/_emdash/admin/bar.js"></script>
+    )}
+  </body>
+</html>

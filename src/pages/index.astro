@@ -1,366 +1,55 @@
 ---
-// Home Page
-// Main landing page with all sections
+import { getEmDashEntry, getSiteSettings } from "emdash";
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Features from "../components/Features.astro";
+import Showcase from "../components/Showcase.astro";
+import Pricing from "../components/Pricing.astro";
+import Testimonials from "../components/Testimonials.astro";
+import CTA from "../components/CTA.astro";
+import OrderForm from "../components/OrderForm.astro";
 
-import MainLayout from '../layouts/MainLayout.astro';
-import Hero from '../components/Hero.astro';
-import Showcase from '../components/Showcase.astro';
-import Pricing from '../components/Pricing.astro';
-import OrderForm from '../components/OrderForm.astro';
+// Fetch home page content from EmDash
+const [{ entry: page }] = await Promise.all([
+  getEmDashEntry("pages", "home"),
+]);
 
-// Page metadata
-const title = 'vCardPro | Jouw digitale visitekaartje in eigen beheer';
-const description = 'Creëer je eigen vCard en link-in-bio pagina met WordPress. Professionele digitale visitekaart met al je links op één plek.';
+// Fetch site settings
+const settings = await getSiteSettings();
+
+// Generate SEO
+const siteTitle = settings?.data.title || "vCard & Link-in-Bio Pagina";
+const siteDescription = settings?.data.description || "Jouw eigen digitale visitekaartje";
+const siteUrl = Astro.url.origin;
+
+const seoTitle = page ? page.data.title : siteTitle;
+const seoDescription = page ? page.data.description : siteDescription;
 ---
 
-<MainLayout title={title} description={description}>
-  <Hero />
+<Base
+  title={seoTitle}
+  pageTitle={seoTitle}
+  description={seoDescription}
+  image={`${siteUrl}/og-image.png`}
+>
+  <!-- Hero Section -->
+  <Hero entry={page} />
   
-  <section class="features" id="features">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Functies</span>
-        <h2 class="section-title">Waarom kiezen voor vCardPro?</h2>
-        <p class="section-subtitle">
-          Alles wat je nodig hebt voor een professionele online aanwezigheid
-        </p>
-      </div>
-      
-      <div class="features-grid">
-        <div class="feature" data-aos="fade-up">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-              <path d="M2 17l10 5 10-5"/>
-              <path d="M2 12l10 5 10-5"/>
-            </svg>
-          </div>
-          <h4 class="feature-title">Volledige controle</h4>
-          <p class="feature-description">
-            Beheer je vCard zelf via het WordPress dashboard. Voeg, verwijder of wijzig links wanneer je wilt.
-          </p>
-        </div>
-        
-        <div class="feature" data-aos="fade-up" data-aos-delay="100">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-              <line x1="8" y1="21" x2="16" y2="21"/>
-              <line x1="12" y1="17" x2="12" y2="21"/>
-            </svg>
-          </div>
-          <h4 class="feature-title">Professioneel design</h4>
-          <p class="feature-description">
-            Kies uit meerdere prachtige templates die perfect passen bij jouw stijl en merk.
-          </p>
-        </div>
-        
-        <div class="feature" data-aos="fade-up" data-aos-delay="200">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-              <circle cx="9" cy="7" r="4"/>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-            </svg>
-          </div>
-          <h4 class="feature-title">Snelle instelling</h4>
-          <p class="feature-description">
-            Binnen 24 uur is je vCard live en klaar voor gebruik. Geen technische kennis vereist.
-          </p>
-        </div>
-        
-        <div class="feature" data-aos="fade-up" data-aos-delay="300">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M18 13V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v13l4-4 8 8 8-8z"/>
-              <line x1="18" y1="9" x2="22" y2="5"/>
-              <line x1="16" y1="13" x2="22" y2="9"/>
-            </svg>
-          </div>
-          <h4 class="feature-title">SEO vriendelijk</h4>
-          <p class="feature-description">
-            Geoptimaliseerd voor zoekmachines, zodat je vCard beter gevonden wordt.
-          </p>
-        </div>
-        
-        <div class="feature" data-aos="fade-up" data-aos-delay="400">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
-              <path d="M12 6v6l4 2"/>
-            </svg>
-          </div>
-          <h4 class="feature-title">24/7 beschikbaar</h4>
-          <p class="feature-description">
-            Je vCard is altijd online, met 99.9% uptime garantie en betrouwbare hosting.
-          </p>
-        </div>
-        
-        <div class="feature" data-aos="fade-up" data-aos-delay="500">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-            </svg>
-          </div>
-          <h4 class="feature-title">Kleurenschema's</h4>
-          <p class="feature-description">
-            Pas de kleuren aan om perfect te matchen met je merkidentiteit.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- Features Section -->
+  <Features entry={page} />
   
-  <Showcase />
-  <Pricing />
-  <OrderForm />
+  <!-- Showcase Section -->
+  <Showcase entry={page} />
   
-  <section class="testimonials">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Ervaringen</span>
-        <h2 class="section-title">Wat onze klanten zeggen</h2>
-      </div>
-      
-      <div class="testimonials-grid">
-        <div class="testimonial" data-aos="fade-up">
-          <div class="testimonial-content">
-            <p class="testimonial-text">
-              "Binnen een dag had ik mijn eigen vCard live. De instelling was super eenvoudig en het resultaat ziet er professioneel uit."
-            </p>
-          </div>
-          <div class="testimonial-author">
-            <div class="author-avatar"></div>
-            <div class="author-info">
-              <h5>Mark de Vries</h5>
-              <p>Ondernemer</p>
-            </div>
-          </div>
-        </div>
-        
-        <div class="testimonial" data-aos="fade-up" data-aos-delay="100">
-          <div class="testimonial-content">
-            <p class="testimonial-text">
-              "Ik ben ontzettend tevreden met mijn vCard. Het is precies wat ik zocht: simpel, mooi en effectief."
-            </p>
-          </div>
-          <div class="testimonial-author">
-            <div class="author-avatar"></div>
-            <div class="author-info">
-              <h5>Sarah van der Meer</h5>
-              <p>Designer</p>
-            </div>
-          </div>
-        </div>
-        
-        <div class="testimonial" data-aos="fade-up" data-aos-delay="200">
-          <div class="testimonial-content">
-            <p class="testimonial-text">
-              "De ondersteuning is top! Ik had een vraag en binnen een uur had ik een helder antwoord. Aangeraden!"
-            </p>
-          </div>
-          <div class="testimonial-author">
-            <div class="author-avatar"></div>
-            <div class="author-info">
-              <h5>David Wilson</h5>
-              <p>Marketeer</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- Pricing Section -->
+  <Pricing entry={page} />
   
-  <section class="cta-section">
-    <div class="container">
-      <div class="cta-content">
-        <h2 class="cta-title">Klaar om te starten?</h2>
-        <p class="cta-subtitle">
-          Creëer vandaag nog je eigen vCard en versterk je online aanwezigheid.
-        </p>
-        <a href="#order" class="btn btn-primary btn-lg">
-          Nu bestellen
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="5" y1="12" x2="19" y2="12"/>
-            <polyline points="12 5 19 12 12 19"/>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </section>
-</MainLayout>
-
-<style>
-  .features {
-    padding: var(--space-24) 0;
-  }
+  <!-- Testimonials Section -->
+  <Testimonials entry={page} />
   
-  .section-header {
-    text-align: center;
-    margin-bottom: var(--space-16);
-  }
+  <!-- Order Form Section -->
+  <OrderForm entry={page} />
   
-  .section-tag {
-    display: inline-block;
-    padding: var(--space-2) var(--space-4);
-    background: var(--gradient-primary);
-    border-radius: var(--radius-full);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
-    color: white;
-    margin-bottom: var(--space-4);
-  }
-  
-  .section-title {
-    font-size: var(--font-size-4xl);
-    font-weight: var(--font-weight-bold);
-    margin-bottom: var(--space-4);
-  }
-  
-  .section-subtitle {
-    font-size: var(--font-size-lg);
-    color: var(--color-text-secondary);
-    max-width: 600px;
-    margin: 0 auto;
-  }
-  
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: var(--space-8);
-  }
-  
-  .feature {
-    background: var(--color-bg-card);
-    border-radius: var(--radius-xl);
-    padding: var(--space-6);
-    border: 1px solid var(--border-color);
-    transition: all var(--transition-normal);
-  }
-  
-  .feature:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--color-primary);
-  }
-  
-  .feature-icon {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--gradient-primary);
-    border-radius: var(--radius-lg);
-    color: white;
-    margin-bottom: var(--space-4);
-  }
-  
-  .feature-title {
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-semibold);
-    margin-bottom: var(--space-2);
-  }
-  
-  .feature-description {
-    font-size: var(--font-size-sm);
-    color: var(--color-text-secondary);
-    line-height: var(--line-height-relaxed);
-  }
-  
-  .testimonials {
-    padding: var(--space-24) 0;
-    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.1) 50%, transparent 100%);
-  }
-  
-  .testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: var(--space-8);
-  }
-  
-  .testimonial {
-    background: var(--color-bg-card);
-    border-radius: var(--radius-xl);
-    padding: var(--space-6);
-    border: 1px solid var(--border-color);
-  }
-  
-  .testimonial-content {
-    margin-bottom: var(--space-4);
-  }
-  
-  .testimonial-text {
-    font-size: var(--font-size-base);
-    color: var(--color-text-secondary);
-    line-height: var(--line-height-relaxed);
-    font-style: italic;
-  }
-  
-  .testimonial-author {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-  }
-  
-  .author-avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: var(--gradient-primary);
-  }
-  
-  .author-info h5 {
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-semibold);
-    margin-bottom: var(--space-1);
-  }
-  
-  .author-info p {
-    font-size: var(--font-size-xs);
-    color: var(--color-text-muted);
-  }
-  
-  .cta-section {
-    padding: var(--space-24) 0;
-    background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(0, 212, 170, 0.1) 100%);
-    border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
-  }
-  
-  .cta-content {
-    text-align: center;
-    max-width: 600px;
-    margin: 0 auto;
-  }
-  
-  .cta-title {
-    font-size: var(--font-size-4xl);
-    font-weight: var(--font-weight-bold);
-    margin-bottom: var(--space-4);
-  }
-  
-  .cta-subtitle {
-    font-size: var(--font-size-lg);
-    color: var(--color-text-secondary);
-    margin-bottom: var(--space-8);
-  }
-  
-  @media (max-width: 768px) {
-    .features-grid,
-    .testimonials-grid {
-      grid-template-columns: 1fr;
-    }
-    
-    .section-title {
-      font-size: var(--font-size-3xl);
-    }
-  }
-  
-  @media (max-width: 480px) {
-    .cta-title {
-      font-size: var(--font-size-3xl);
-    }
-  }
-</style>
+  <!-- CTA Section -->
+  <CTA entry={page} />
+</Base>

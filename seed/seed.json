@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "site": {
+    "title": "vCard & Link-in-Bio Pagina",
+    "tagline": "Jouw eigen digitale visitekaartje – volledig in eigen beheer",
+    "description": "Creëer je eigen professionele vCard of link-in-bio pagina met WordPress. Perfect voor freelancers, ondernemers en professionals die hun online aanwezigheid willen centraliseren.",
+    "logo": null,
+    "favicon": null,
+    "language": "nl",
+    "timezone": "Europe/Amsterdam"
+  },
+  "content": {
+    "siteSettings": [
+      {
+        "id": "site-settings",
+        "collection": "siteSettings",
+        "data": {
+          "title": "vCard & Link-in-Bio Pagina",
+          "tagline": "Jouw eigen digitale visitekaartje – volledig in eigen beheer",
+          "description": "Creëer je eigen professionele vCard of link-in-bio pagina met WordPress. Perfect voor freelancers, ondernemers en professionals.",
+          "email": "info@vcard-service.nl",
+          "phone": "+31 6 12345678",
+          "address": "Nederland",
+          "socialLinks": {
+            "facebook": "",
+            "twitter": "",
+            "linkedin": "",
+            "instagram": ""
+          },
+          "footerText": "© 2024 vCard Service. Alle rechten voorbehouden.",
+          "privacyPolicyUrl": "/privacy",
+          "termsUrl": "/voorwaarden"
+        },
+        "published": true
+      }
+    ],
+    "pages": [
+      {
+        "id": "home",
+        "collection": "pages",
+        "slug": "home",
+        "data": {
+          "title": "vCard & Link-in-Bio Pagina",
+          "content": [
+            {
+              "type": "hero",
+              "badge": "Nieuw",
+              "title": "Jouw eigen vCard & link-in-bio pagina",
+              "subtitle": "volledig in eigen beheer",
+              "description": "Creëer je eigen professionele digitale visitekaartje met alle links op één plek. Geen technische kennis nodig – wij regelen alles voor je.",
+              "ctaPrimary": "Bestel nu",
+              "ctaPrimaryUrl": "#bestellen",
+              "ctaSecondary": "Bekijk voorbeelden",
+              "ctaSecondaryUrl": "#voorbeelden",
+              "stats": [
+                {"number": "€35", "label": "Eenmalige opstartkosten"},
+                {"number": "€3,50", "label": "/maand (1e jaar)"},
+                {"number": "€2,25", "label": "/maand (na 1e jaar)"}
+              ]
+            },
+            {
+              "type": "features",
+              "title": "Waarom kiezen voor onze vCard?",
+              "items": [
+                {"icon": "globe", "title": "Eigen domein", "description": "Gebruik je eigen domeinnaam voor een professionele uitstraling"},
+                {"icon": "paintbrush", "title": "6 unieke thema's", "description": "Kies uit Dark, Light, Colorful, Minimal, Business of Portfolio"},
+                {"icon": "edit", "title": "Zelf aanpassen", "description": "Wijzig je pagina wanneer je wilt, zonder extra kosten"},
+                {"icon": "mobile", "title": "Mobielvriendelijk", "description": "Perfect weergave op alle apparaten"},
+                {"icon": "zap", "title": "Snelle levering", "description": "Jouw pagina is binnen 24 uur live"},
+                {"icon": "shield", "title": "Veilig & betrouwbaar", "description": "WordPress met beveiliging en backups"}
+              ]
+            },
+            {
+              "type": "showcase",
+              "title": "Onze vCard voorbeelden",
+              "description": "Bekijk onze 6 unieke thema's en kies wat het beste bij jou past.",
+              "themes": [
+                {"name": "Dark", "image": "/images/theme-dark.png", "featured": true},
+                {"name": "Light", "image": "/images/theme-light.png", "featured": false},
+                {"name": "Colorful", "image": "/images/theme-colorful.png", "featured": false},
+                {"name": "Minimal", "image": "/images/theme-minimal.png", "featured": false},
+                {"name": "Business", "image": "/images/theme-business.png", "featured": false},
+                {"name": "Portfolio", "image": "/images/theme-portfolio.png", "featured": false}
+              ]
+            },
+            {
+              "type": "pricing",
+              "title": "Transparante prijsstelling",
+              "description": "Geen verrassingen, geen extra kosten. Betaal alleen voor wat je nodig hebt.",
+              "cards": [
+                {
+                  "name": "Opstartkosten",
+                  "price": "€35",
+                  "period": "eenmalig",
+                  "featured": false,
+                  "description": "Inclusief WordPress installatie en configuratie",
+                  "features": [
+                    "Eigen domein koppelen",
+                    "6 thema's om uit te kiezen",
+                    "Basis instellingen",
+                    "SEO optimalisatie",
+                    "Snelle levering (binnen 24 uur)"
+                  ]
+                },
+                {
+                  "name": "1e Jaar",
+                  "price": "€3,50",
+                  "period": "/maand",
+                  "featured": true,
+                  "description": "Hosting en onderhoud",
+                  "features": [
+                    "Veilige WordPress hosting",
+                    "Automatische backups",
+                    "Beveiligingsupdates",
+                    "Technische support",
+                    "99,9% uptime garantie"
+                  ]
+                },
+                {
+                  "name": "Na 1e Jaar",
+                  "price": "€2,25",
+                  "period": "/maand",
+                  "featured": false,
+                  "description": "Hosting en onderhoud",
+                  "features": [
+                    "Veilige WordPress hosting",
+                    "Automatische backups",
+                    "Beveiligingsupdates",
+                    "Technische support",
+                    "99,9% uptime garantie"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "testimonials",
+              "title": "Wat onze klanten zeggen",
+              "items": [
+                {
+                  "quote": "Binnen een dag had ik mijn eigen vCard met mijn domein. Perfecte service!",
+                  "author": "Jan de Vries",
+                  "role": "Freelance Ontwerper",
+                  "avatar": null
+                },
+                {
+                  "quote": "De link-in-bio pagina heeft mijn online zichtbaarheid enorm vergroot. Aanrader!",
+                  "author": "Marie Jensen",
+                  "role": "Influencer",
+                  "avatar": null
+                },
+                {
+                  "quote": "Professionele uitstraling en gemakkelijk zelf aan te passen. Top!",
+                  "author": "Pieter van der Meer",
+                  "role": "Ondernemer",
+                  "avatar": null
+                }
+              ]
+            },
+            {
+              "type": "cta",
+              "title": "Klaar om te beginnen?",
+              "description": "Bestel nu je eigen vCard en ga vandaag nog live!",
+              "ctaText": "Bestel nu",
+              "ctaUrl": "#bestelformulier"
+            }
+          ]
+        },
+        "published": true
+      }
+    ],
+    "pricing": [
+      {
+        "id": "setup",
+        "collection": "pricing",
+        "data": {
+          "name": "Opstartkosten",
+          "price": 35,
+          "period": "eenmalig",
+          "featured": false,
+          "description": "Inclusief WordPress installatie en configuratie",
+          "features": ["Eigen domein koppelen", "6 thema's om uit te kiezen", "Basis instellingen", "SEO optimalisatie", "Snelle levering"]
+        },
+        "published": true
+      },
+      {
+        "id": "first-year",
+        "collection": "pricing",
+        "data": {
+          "name": "1e Jaar",
+          "price": 3.5,
+          "period": "/maand",
+          "featured": true,
+          "description": "Hosting en onderhoud",
+          "features": ["Veilige WordPress hosting", "Automatische backups", "Beveiligingsupdates", "Technische support", "99,9% uptime"]
+        },
+        "published": true
+      },
+      {
+        "id": "subsequent",
+        "collection": "pricing",
+        "data": {
+          "name": "Na 1e Jaar",
+          "price": 2.25,
+          "period": "/maand",
+          "featured": false,
+          "description": "Hosting en onderhoud",
+          "features": ["Veilige WordPress hosting", "Automatische backups", "Beveiligingsupdates", "Technische support", "99,9% uptime"]
+        },
+        "published": true
+      }
+    ],
+    "showcase": [
+      {
+        "id": "theme-dark",
+        "collection": "showcase",
+        "data": {
+          "name": "Dark",
+          "description": "Modern donker thema met krachtige uitstraling",
+          "image": "/images/theme-dark.png",
+          "featured": true,
+          "order": 1
+        },
+        "published": true
+      },
+      {
+        "id": "theme-light",
+        "collection": "showcase",
+        "data": {
+          "name": "Light",
+          "description": "Licht en fris thema voor een professionele look",
+          "image": "/images/theme-light.png",
+          "featured": false,
+          "order": 2
+        },
+        "published": true
+      },
+      {
+        "id": "theme-colorful",
+        "collection": "showcase",
+        "data": {
+          "name": "Colorful",
+          "description": "Kleurrijk thema voor een speelse uitstraling",
+          "image": "/images/theme-colorful.png",
+          "featured": false,
+          "order": 3
+        },
+        "published": true
+      },
+      {
+        "id": "theme-minimal",
+        "collection": "showcase",
+        "data": {
+          "name": "Minimal",
+          "description": "Minimalistisch thema voor een schone look",
+          "image": "/images/theme-minimal.png",
+          "featured": false,
+          "order": 4
+        },
+        "published": true
+      },
+      {
+        "id": "theme-business",
+        "collection": "showcase",
+        "data": {
+          "name": "Business",
+          "description": "Professioneel thema voor bedrijven",
+          "image": "/images/theme-business.png",
+          "featured": false,
+          "order": 5
+        },
+        "published": true
+      },
+      {
+        "id": "theme-portfolio",
+        "collection": "showcase",
+        "data": {
+          "name": "Portfolio",
+          "description": "Thema speciaal voor portfolio's en projecten",
+          "image": "/images/theme-portfolio.png",
+          "featured": false,
+          "order": 6
+        },
+        "published": true
+      }
+    ]
+  }
+}
