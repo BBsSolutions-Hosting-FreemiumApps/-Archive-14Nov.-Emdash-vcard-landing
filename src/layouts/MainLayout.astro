@@ -1,0 +1,44 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { title?: string; description?: string; }
+const { title = 'vCardPro | Jouw digitale visitekaartje', description = 'Creëer je eigen vCard en link-in-bio pagina - volledig in eigen beheer' } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content={description}/>
+<meta name="keywords" content="vCard, link-in-bio, digitale visitekaartje, WordPress"/>
+<meta name="author" content="BBsSolutions"/>
+<meta property="og:title" content={title}/>
+<meta property="og:description" content={description}/>
+<meta property="og:type" content="website"/>
+<link rel="icon" href="/favicon.ico"/>
+<link rel="stylesheet" href="/styles/global.css"/>
+<link rel="stylesheet" href="/styles/variables.css"/>
+<title>{title}</title>
+</head>
+<body>
+<Header/>
+<main><slot/></main>
+<Footer/>
+<button id="back-to-top" class="back-to-top" aria-label="Naar boven" style="display:none;">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<script>
+const bt = document.getElementById('back-to-top');
+window.addEventListener('scroll',()=>{if(window.pageYOffset>300)bt.style.display='flex';else bt.style.display='none';});
+bt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
+
+<style>
+.back-to-top{position:fixed;bottom:var(--space-6);right:var(--space-6);width:48px;height:48px;border-radius:var(--radius-full);background:var(--gradient-primary);color:white;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg),var(--shadow-glow-primary);transition:all var(--transition-normal);z-index:var(--z-tooltip);}
+.back-to-top:hover{transform:translateY(-3px);box-shadow:var(--shadow-xl),var(--shadow-glow-primary);}
+.back-to-top svg{width:20px;height:20px;}
+</style>
