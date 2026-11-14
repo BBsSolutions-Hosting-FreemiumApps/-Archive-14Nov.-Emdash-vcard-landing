@@ -1,0 +1,55 @@
+---
+// Hero Section - BBsSolutions
+---
+
+<section class="hero" id="hero">
+  <div class="container hero-container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge">Nieuw</span>
+        <span class="badge-text">Beschikbaar nu</span>
+      </div>
+      <h1 class="hero-title">Jouw eigen <span class="highlight">vCard</span> & link-in-bio pagina</h1>
+      <p class="hero-subtitle">Volledig in eigen beheer</p>
+      <div class="hero-description">
+        <p>Een professionele digitale visitekaart die al je links, contactgegevens en sociale media op één plek bundelt.</p>
+      </div>
+      <div class="hero-cta">
+        <a href="#order" class="btn btn-primary btn-lg">Nu bestellen<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="#showcase" class="btn btn-ghost btn-lg">Bekijk voorbeelden</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-number">€ 35,-</span><span class="stat-label">Eenmalige opstart</span></div>
+        <div class="stat"><span class="stat-number">€ 3,50</span><span class="stat-label">1e jaar per maand</span></div>
+        <div class="stat"><span class="stat-number">€ 2,25</span><span class="stat-label">Na 1e jaar</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding: var(--space-24) 0 var(--space-32); position: relative; overflow: hidden; }
+  .hero-container { display: grid; grid-template-columns: 1fr; gap: var(--space-16); text-align: center; min-height: auto; }
+  .hero-content { max-width: 100%; }
+  .hero-badge { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-4); background: var(--color-bg-card); border-radius: var(--radius-full); font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--space-6); border: 1px solid var(--border-color); }
+  .badge { display: inline-block; padding: var(--space-1) var(--space-3); background: var(--gradient-primary); border-radius: var(--radius-full); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); color: white; }
+  .hero-title { font-size: var(--font-size-5xl); font-weight: var(--font-weight-extrabold); line-height: 1.1; margin-bottom: var(--space-6); letter-spacing: -0.02em; }
+  .highlight { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-subtitle { font-size: var(--font-size-xl); font-weight: var(--font-weight-medium); color: var(--color-text-secondary); margin-bottom: var(--space-6); }
+  .hero-description { margin-bottom: var(--space-10); }
+  .hero-description p { font-size: var(--font-size-lg); color: var(--color-text-tertiary); }
+  .hero-cta { display: flex; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-12); justify-content: center; }
+  .hero-stats { display: flex; gap: var(--space-8); justify-content: center; }
+  .stat { text-align: center; }
+  .stat-number { display: block; font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); color: var(--color-primary); }
+  .stat-label { font-size: var(--font-size-sm); color: var(--color-text-tertiary); }
+  @media (max-width: 768px) {
+    .hero { padding: var(--space-20) 0 var(--space-24); }
+    .hero-title { font-size: var(--font-size-4xl); }
+    .hero-stats { flex-direction: column; gap: var(--space-4); }
+    .hero-cta { flex-direction: column; }
+  }
+  @media (max-width: 480px) {
+    .hero-title { font-size: var(--font-size-3xl); }
+  }
+</style>
