@@ -1,0 +1,18 @@
+{
+  "name": "vcard-landing",
+  "version": "1.0.0",
+  "description": "Landing page for vCard/Linktree WordPress service",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^4.10.0"
+  },
+  "devDependencies": {
+    "@astrojs/cloudflare": "^10.0.0"
+  }
+}
