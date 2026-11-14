@@ -1,0 +1,32 @@
+{
+  "servers": {
+    "cloudflare": {
+      "command": "npx",
+      "args": ["@cloudflare/workers-wrangler", "dev", "--local", "--port", "8787"],
+      "env": {
+        "CLOUDFLARE_ACCOUNT_ID": "be996a0bc83f80e665b5c8ad56101732",
+        "CLOUDFLARE_API_TOKEN": "${CLOUDFLARE_API_TOKEN}"
+      }
+    }
+  },
+  "tools": {
+    "deploy": {
+      "name": "deploy",
+      "description": "Deploy to Cloudflare Workers",
+      "command": "npx",
+      "args": ["wrangler", "deploy"]
+    },
+    "dev": {
+      "name": "dev",
+      "description": "Run development server",
+      "command": "npm",
+      "args": ["run", "dev"]
+    },
+    "sync": {
+      "name": "sync",
+      "description": "Sync D1 database schema",
+      "command": "npx",
+      "args": ["wrangler", "d1", "execute", "vcard-emdash-content", "--file=./database/schema.sql"]
+    }
+  }
+}
